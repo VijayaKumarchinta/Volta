@@ -73,7 +73,7 @@
 .price { margin: 5px 0 0; font: 400 var(--fs-price) / 1.3 var(--font-sans); color: var(--color-ink); }
 .price__was { font-size: var(--fs-price-compare); color: var(--color-ink-muted); text-decoration: line-through; margin-left: 2px; }
 
-/* ---------- clasp "Add to Bag" ---------- */
+/* ---------- clasp "Add to Cart" ---------- */
 .bag-btn { display: flex; align-items: center; justify-content: center; gap: 7px; }
 .bag-btn--inline { position: static; inset: auto; width: 100%; height: auto; padding: 16px 24px; border-radius: 999px; font-size: 0.875rem; letter-spacing: 0.025em; transition: background-color var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out); }
 .bag-btn--inline:hover:not(:disabled) { background: var(--color-accent); }
