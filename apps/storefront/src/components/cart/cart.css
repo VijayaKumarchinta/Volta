@@ -1,25 +1,6 @@
 /* Cart and favorites pages share the existing basket layout tokens. */
-.cart-drawer, .basket-page { --cart-muted: #5f6670; --cart-accent-strong: #7d611c; }
-.cart-drawer { position: fixed; inset: 0; z-index: 90; visibility: hidden; pointer-events: none; }
-.cart-drawer.is-open { visibility: visible; pointer-events: auto; }
-.cart-drawer__backdrop { position: absolute; inset: 0; background: var(--dock-backdrop); opacity: 0; transition: opacity 250ms var(--ease-out); }
-.cart-drawer.is-open .cart-drawer__backdrop { opacity: 1; }
-.cart-drawer__panel {
-  position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100vw);
-  display: flex; flex-direction: column; background: var(--color-surface-page); color: var(--color-ink);
-  box-shadow: -18px 0 40px -24px rgba(13, 17, 23, 0.4); transform: translateX(100%);
-  transition: transform 300ms var(--ease-out); font-family: var(--font-sans);
-}
-.cart-drawer.is-open .cart-drawer__panel { transform: none; }
-.cart-drawer__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 20px 16px; border-bottom: 1px solid var(--color-hairline); }
-.cart-drawer__title { margin: 0; font: 400 1.75rem / 1.05 var(--font-display-light); }
-.cart-drawer__count { margin: 6px 0 0; color: var(--cart-muted); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.cart-drawer__close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--header-control-surface); color: var(--color-ink); cursor: pointer; }
-.cart-drawer__close:focus-visible, .cart-drawer a:focus-visible, .cart-drawer button:focus-visible, .basket-page a:focus-visible, .basket-page button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.cart-drawer__list { flex: 1; margin: 0; padding: 4px 20px; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
-.cart-drawer__empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 32px 24px; text-align: center; color: var(--cart-muted); }
-.cart-drawer__empty p { margin: 0; }
-.cart-drawer__foot { display: grid; gap: 8px; padding: 16px 20px calc(20px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--color-hairline); }
+.basket-page { --cart-muted: #5f6670; --cart-accent-strong: #7d611c; }
+.basket-page a:focus-visible, .basket-page button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
 /* ---------- shared line item ---------- */
 .cart-item { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--color-hairline); }
@@ -46,7 +27,7 @@
 .cart-btn--primary:hover { background: var(--cart-accent-strong); }
 .cart-btn--ghost { border-color: var(--color-border-control); background: transparent; color: var(--color-ink); }
 .cart-btn--ghost:hover { border-color: var(--color-ink); }
-.cart-drawer__foot .cart-btn, .basket-summary .cart-btn { width: 100%; }
+.basket-summary .cart-btn { width: 100%; }
 
 /* ---------- basket page ---------- */
 .basket-page { min-height: 65vh; padding: 44px 0 96px; background: #FAF6EF; color: var(--color-ink); font-family: var(--font-sans); }
@@ -99,5 +80,5 @@
   .favorites-unavailable li { align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cart-drawer__backdrop, .cart-drawer__panel, .cart-btn { transition: none; }
+  .cart-btn { transition: none; }
 }
