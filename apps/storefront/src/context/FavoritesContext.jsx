@@ -29,7 +29,6 @@ export function FavoritesProvider({ children }) {
   const clearFavorites = useCallback(() => setItems([]), [])
 
   const value = useMemo(() => {
-    const ids = new Set(items.map((entry) => entry.id))
     return {
       items,
       itemCount: favoriteItemCount(items),
@@ -38,7 +37,6 @@ export function FavoritesProvider({ children }) {
       toggleFavorite: toggleFavoriteState,
       clearFavorites,
       isFavorite: (productId) => isFavorite(items, productId),
-      isFavoriteById: (id) => ids.has(String(id ?? '')),
     }
   }, [items, addToFavorites, removeFromFavorites, toggleFavoriteState, clearFavorites])
 
