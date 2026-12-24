@@ -41,10 +41,7 @@ export function loadFavorites(storage = defaultStorage()) {
 export function saveFavorites(items, storage = defaultStorage()) {
   if (!storage) return false
   try {
-    const clean = dedupeById((items || []).map(sanitizeFavorite).filter(Boolean))
-      .map(sanitizeFavorite)
-      .filter(Boolean)
-      .slice(0, 500)
+    const clean = dedupeById((items || []).map(sanitizeFavorite).filter(Boolean)).slice(0, 500)
     storage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify({ version: FAVORITES_VERSION, items: clean }))
     return true
   } catch {
