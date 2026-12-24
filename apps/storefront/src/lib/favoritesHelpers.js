@@ -49,8 +49,17 @@ export function isFavorite(items, productId) {
 }
 
 
-export function favoriteCount(items = []) {
-  return items.length
+/** Splits saved entries into available products (in saved order) and unavailable entries. */
+export function resolveFavorites(items = [], products = []) {
+  const byId = new Map(products.map((product) => [String(product.id), product]))
+  const favoriteProducts = []
+  const unavailable = []
+  for (const item of items) {
+    const product = byId.get(String(item.id))
+    if (product) favoriteProducts.push(product)
+    else unavailable.push(item)
+  }
+  return { favoriteProducts, unavailable }
 }
 
 /** Number of saved products. Used by the header badge. */
