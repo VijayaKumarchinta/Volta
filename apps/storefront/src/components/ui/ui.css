@@ -75,7 +75,7 @@
 
 /* ---------- clasp "Add to Cart" ---------- */
 .bag-btn { display: flex; align-items: center; justify-content: center; gap: 7px; }
-.bag-btn--inline { position: static; inset: auto; width: 100%; height: auto; padding: 16px 24px; border-radius: 999px; font-size: 0.875rem; letter-spacing: 0.025em; transition: background-color var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out); }
+.bag-btn--inline { position: relative; inset: auto; width: 100%; height: auto; padding: 16px 24px; border-radius: 999px; font-size: 0.875rem; letter-spacing: 0.025em; transition: background-color var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out); }
 .bag-btn--inline:hover:not(:disabled) { background: var(--color-accent); }
 .bag-clasp__latch { transform-box: fill-box; transform-origin: 0% 50%; transform: rotate(-38deg); }
 .bag-btn.is-clasped { animation: bag-squeeze 420ms var(--ease-out); }
