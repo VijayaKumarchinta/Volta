@@ -26,7 +26,7 @@ export default function AddToBagButton({ productId, name, onAddToBag = () => {},
         <circle cx="4.5" cy="7" r="3" />
         <path className="bag-clasp__latch" d="M7.5 7h6.5" />
       </svg>
-      <span aria-live="polite">{soldOut ? 'Sold Out' : done ? 'Added' : 'Add to Bag'}</span>
+      <span aria-live="polite">{soldOut ? 'Sold Out' : done ? 'Added' : 'Add to Cart'}</span>
       <span className="sr-only"> {name}</span>
     </button>
   )
