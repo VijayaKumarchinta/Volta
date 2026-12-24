@@ -14,7 +14,7 @@ const PhoneIcon = () => <Svg><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5
 const UserIcon = () => <Svg size={18}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6" /></Svg>
 const MenuIcon = ({ open }) => <Svg size={20}>{open ? <path d="M5 5l14 14M19 5 5 19" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</Svg>
 
-/** Header: help/phone left, wordmark centre, search + account/wishlist/bag right, centred link row below. */
+/** Header: help/phone left, wordmark centre, search + favorites/cart right, centred link row below. */
 export default function SiteHeader() {
   const { site } = useSite()
   const { itemCount } = useCart()
