@@ -1,22 +1,39 @@
 import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { useProducts } from '../api/client.js'
+import { apiFetch, useApi } from '../api/client.js'
 import { useSite } from '../api/SiteContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { useFavorites } from '../context/FavoritesContext.jsx'
 import ProductCard from '../components/ui/ProductCard.jsx'
+import { resolveFavorites } from '../lib/favoritesHelpers.js'
 import { toCard } from '../lib/toCard.js'
 import '../components/cart/cart.css'
+
+// The public products API accepts at most 200 ids per request; 100 keeps each URL short.
+const ID_BATCH_SIZE = 100
+
+async function fetchFavoriteProducts(ids) {
+  const items = []
+  for (let i = 0; i < ids.length; i += ID_BATCH_SIZE) {
+    const batch = ids.slice(i, i + ID_BATCH_SIZE)
+    const qs = new URLSearchParams({ ids: batch.join(','), limit: String(batch.length) })
+    const data = await apiFetch(`/products?${qs.toString()}`)
+    items.push(...(data?.items || []))
+  }
+  return { items }
+}
 
 export function Favorites() {
   const { site } = useSite()
   const { items, itemCount, removeFromFavorites, toggleFavorite } = useFavorites()
   const { addToCart } = useCart()
-  const { data, loading, error } = useProducts(items.length ? { limit: 100 } : null)
+  const ids = useMemo(() => items.map((item) => item.id), [items])
+  const { data, loading, error } = useApi(
+    ids.length ? `favorites:${ids.join(',')}` : null,
+    () => fetchFavoriteProducts(ids),
+  )
   const products = data?.items || []
-  const productsById = useMemo(() => new Map(products.map((product) => [String(product.id), product])), [products])
-  const favoriteProducts = useMemo(() => items.map((item) => productsById.get(item.id)).filter(Boolean), [items, productsById])
-  const unavailable = useMemo(() => items.filter((item) => !productsById.has(item.id)), [items, productsById])
+  const { favoriteProducts, unavailable } = useMemo(() => resolveFavorites(items, products), [items, products])
 
   useEffect(() => {
     const previousTitle = document.title
@@ -44,7 +61,7 @@ export function Favorites() {
         )}
         {!loading && !error && favoriteProducts.length === 0 && unavailable.length === 0 && (
           <div className="basket-empty">
-            <p>No favorites yet. Save pieces from the collection and they’ll appear here.</p>
+            <p>No favorites yet. Tap the heart on any piece to add it to Favorites.</p>
             <Link to="/collections" className="cart-btn cart-btn--primary">Browse the collection</Link>
           </div>
         )}
