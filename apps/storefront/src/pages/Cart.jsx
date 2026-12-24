@@ -23,7 +23,7 @@ export function Cart() {
     <main id="main" tabIndex={-1} className="basket-page outline-none">
       <div className="basket-page__inner">
         <header className="basket-page__head">
-          <p className="basket-page__eyebrow">Shopping bag</p>
+          <p className="basket-page__eyebrow">Cart</p>
           <h1 className="basket-page__title">Your cart</h1>
           <p className="basket-page__count" aria-live="polite">
             {count} {count === 1 ? 'item' : 'items'}
