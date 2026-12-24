@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { apiFetch, useApi, useProduct } from '../api/client.js'
 import { useLabel, useSite } from '../api/SiteContext.jsx'
@@ -7,7 +7,8 @@ import { TRUST_ICONS } from '../components/home/trust-bar/TrustBar.jsx'
 import ProductCard from '../components/ui/ProductCard.jsx'
 import ProductCarousel from '../components/ui/ProductCarousel.jsx'
 import AddToBagButton from '../components/ui/AddToBagButton.jsx'
-import { useEnquiryCart } from '../context/EnquiryCartContext.jsx'
+import { useCart } from '../context/CartContext.jsx'
+import { useFavorites } from '../context/FavoritesContext.jsx'
 import { usePrefersReduced, useMedia } from '../hooks.js'
 import { formatPrice } from '../lib/formatPrice.js'
 import { toCard } from '../lib/toCard.js'
@@ -55,7 +56,9 @@ function ProductView({ product: p, related }) {
   const enquireButton = useLabel('enquireButton')
   const enquireShort = useLabel('enquireShort')
   const { site } = useSite()
-  const { addItem } = useEnquiryCart()
+  const { addToCart } = useCart()
+  const { toggleFavorite, isFavorite } = useFavorites()
+  const navigate = useNavigate()
   const reduced = usePrefersReduced()
   const mobile = useMedia('(max-width: 767px)')
   const ctaRow = useRef(null)
@@ -81,10 +84,18 @@ function ProductView({ product: p, related }) {
   const choice = [variantLabel || '', ...Object.values(selectedOptions)].filter(Boolean).join(', ')
   const enquiry = (settings?.commerce?.enquiryMessage || '').replace('{product}', choice ? `${p.name} (${choice})` : p.name).replace('{price}', formatPrice(price))
   const enquiryUrl = whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(enquiry)}` : null
-  const addToBag = () => addItem(
+  const addToBag = () => addToCart(
     { id: p.id, slug: p.slug, name: p.name, href: `/product/${p.slug}`, image: p.images?.[0] || p.image, price, compareAt: was ?? null, inStock: p.inStock },
     { variant: variantLabel, options: selectedOptions },
   )
+  const buyNow = () => {
+    addToCart(
+      { id: p.id, slug: p.slug, name: p.name, href: `/product/${p.slug}`, image: p.images?.[0] || p.image, price, compareAt: was ?? null, inStock: p.inStock },
+      { variant: variantLabel, options: selectedOptions, quantity: 1 },
+    )
+    navigate('/cart')
+  }
+  const isFav = isFavorite(p.id)
   // Promises that only hold for silver (hallmarking) stay off other products.
   const isSilver = !!p.purity || /silver/i.test(p.material || '')
   const trust = (site?.trust?.items || []).filter((t) => !t.silverOnly || isSilver)
@@ -149,7 +160,14 @@ function ProductView({ product: p, related }) {
             <Options variants={variants} variantIdx={variantIdx} onVariant={setVariantIdx} groups={groups} picks={picks} onPick={(g, v) => setPicks((s) => ({ ...s, [g]: v }))} />
 
             <div ref={ctaRow} className="mt-8 grid gap-3">
+              <button type="button" onClick={() => toggleFavorite({ id: p.id, name: p.name, slug: p.slug, image: p.images?.[0] || p.image, price })} className="flex items-center justify-center gap-2 rounded-full border border-ink/20 py-3 text-sm tracking-wide hover:border-ink/40 transition-colors" aria-pressed={isFav} aria-label={isFav ? 'Remove from favorites' : 'Add to favorites'}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill={isFav ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.8 8.8 2.5 4.5 6.5 4.5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3 4 0 5.7 4.3 4 7.5C19 16.5 12 21 12 21Z" /></svg>
+                {isFav ? 'Saved' : 'Save'}
+              </button>
               <AddToBagButton variant="inline" productId={p.id} name={p.name} onAddToBag={addToBag} soldOut={!p.inStock} />
+              <button type="button" onClick={buyNow} className="block w-full rounded-full bg-gold text-ivory py-4 text-center text-sm tracking-wide hover:bg-ink transition-colors" disabled={!p.inStock}>
+                Buy Now
+              </button>
               {enquiryUrl && (
                 <a href={enquiryUrl} target="_blank" rel="noopener noreferrer" className="block w-full rounded-full bg-ink text-ivory py-4 text-center text-sm tracking-wide hover:bg-gold transition-colors">{enquireButton}</a>
               )}

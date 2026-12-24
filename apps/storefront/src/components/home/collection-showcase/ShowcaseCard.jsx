@@ -2,7 +2,7 @@ import { memo, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import WishlistButton from '../../ui/WishlistButton.jsx'
 import AddToBagButton from '../../ui/AddToBagButton.jsx'
-import { useEnquiryCart } from '../../../context/EnquiryCartContext.jsx'
+import { useCart } from '../../../context/CartContext.jsx'
 import Price from '../../ui/Price.jsx'
 
 /**
@@ -10,8 +10,8 @@ import Price from '../../ui/Price.jsx'
  */
 function ShowcaseCard({ product, addToBagVisibility = 'hover', isWishlisted, onToggleWishlist, onAddToBag }) {
   const { id, name, href, price, priceFrom, studioImage, onModelImage } = product
-  const { addItem } = useEnquiryCart()
-  const handleAdd = onAddToBag ?? (() => addItem(product))
+  const { addToCart } = useCart()
+  const handleAdd = onAddToBag ?? (() => addToCart(product))
   const warmed = useRef(false)
   const warm = () => {
     if (warmed.current || !onModelImage) return

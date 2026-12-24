@@ -9,12 +9,13 @@ import Footer from './components/Footer.jsx'
 import Preloader from './components/Preloader.jsx'
 import RouteCurtain from './components/RouteCurtain.jsx'
 import { SiteProvider, useSite } from './api/SiteContext.jsx'
-import { EnquiryCartProvider } from './context/EnquiryCartContext.jsx'
-import EnquiryCartDrawer from './components/cart/CartDrawer.jsx'
+import { CartProvider } from './context/CartContext.jsx'
+import { FavoritesProvider } from './context/FavoritesContext.jsx'
 import { Home } from './pages/Home.jsx'
 import Collections from './pages/Collections.jsx'
 import Product from './pages/Product.jsx'
-import Basket from './pages/Basket.jsx'
+import { Cart } from './pages/Cart.jsx'
+import { Favorites } from './pages/Favorites.jsx'
 import { Search } from './pages/Search.jsx'
 import { ContentPage } from './pages/ContentPage.jsx'
 import { NotFound } from './pages/NotFound.jsx'
@@ -62,7 +63,9 @@ function AppRoutes() {
       <Route path="/collections" element={<Collections />} />
       <Route path="/collections/:slug" element={<Collections />} />
       <Route path="/product/:slug" element={<Product />} />
-      <Route path="/basket" element={<Basket />} />
+      <Route path="/basket" element={<Navigate to="/cart" replace />} />
+      <Route path="/cart" element={<Cart />} />
+      <Route path="/favorites" element={<Favorites />} />
       <Route path="/search" element={<Search />} />
       <Route path="/:pageSlug" element={<ContentPage />} />
       <Route path="*" element={<NotFound />} />
@@ -99,19 +102,20 @@ export default function App() {
 
   return (
     <SiteProvider>
-      <EnquiryCartProvider>
-        <MotionConfig reducedMotion="user">
-          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-ivory">Skip to content</a>
-          <Preloader />
-          <div className="grain" aria-hidden />
-          <Navbar />
-          <EnquiryCartDrawer />
-          <ScrollManager />
-          <RouteCurtain />
-          <AppRoutes />
-          <Footer />
-        </MotionConfig>
-      </EnquiryCartProvider>
+      <CartProvider>
+        <FavoritesProvider>
+          <MotionConfig reducedMotion="user">
+            <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-ivory">Skip to content</a>
+            <Preloader />
+            <div className="grain" aria-hidden />
+            <Navbar />
+            <ScrollManager />
+            <RouteCurtain />
+            <AppRoutes />
+            <Footer />
+          </MotionConfig>
+        </FavoritesProvider>
+      </CartProvider>
     </SiteProvider>
   )
 }

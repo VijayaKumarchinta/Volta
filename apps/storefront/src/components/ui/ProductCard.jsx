@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import { usePrefersReduced } from '../../hooks.js'
-import { useEnquiryCart } from '../../context/EnquiryCartContext.jsx'
+import { useCart } from '../../context/CartContext.jsx'
 import { Link } from 'react-router-dom'
 import NewBadge from './NewBadge.jsx'
 import WishlistButton from './WishlistButton.jsx'
@@ -19,8 +19,8 @@ const HOLD_MS = 350 // a finger has to rest this long before the photos start to
  */
 function ProductCard({ product, addToBagVisibility = 'hover', isWishlisted, onToggleWishlist, onAddToBag, imageSizes, eager = false }) {
   const { id, name, href, image, images, price, priceFrom, compareAtPrice, badge } = product
-  const { addItem } = useEnquiryCart()
-  const handleAdd = onAddToBag ?? (() => addItem(product))
+  const { addToCart } = useCart()
+  const handleAdd = onAddToBag ?? (() => addToCart(product))
   const photos = images?.length ? images : [image]
   const reduced = usePrefersReduced()
   const [active, setActive] = useState(0)

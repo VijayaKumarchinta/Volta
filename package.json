@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "concurrently -k -n db,api,admin,shop -c gray,blue,magenta,green \"npm:dev:db\" \"npm:dev:api\" \"npm:dev:admin\" \"npm:dev:storefront\"",
     "dev:db": "npm run dev:db -w @volta/api",
-    "dev:api": "wait-on tcp:54329 && npm run dev -w @volta/api",
+    "dev:api": "npm run dev -w @volta/api",
     "dev:admin": "npm run dev -w @volta/admin",
     "dev:storefront": "npm run dev -w @volta/storefront",
     "build": "npm run build -w @volta/shared && npm run build -w @volta/storefront && npm run build -w @volta/admin && npm run build -w @volta/api",

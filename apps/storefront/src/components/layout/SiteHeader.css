@@ -12,8 +12,9 @@
 
 .sh-gold { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-accent); color: var(--color-on-media); }
 .sh-round { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--header-control-surface); color: var(--color-ink); }
+.sh-header-action.is-active { background: var(--color-ink); color: var(--color-on-media); }
 .sh-bag { padding: 0; border: 0; cursor: pointer; }
-.sh-bag::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+.sh-header-action::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
 .sh-count { position: absolute; top: -5px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--header-badge); color: var(--color-on-media); font: 600 0.625rem / 17px var(--font-sans); text-align: center; }
 .sh-badge { position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--header-badge); }
 .sh-contact-m { display: none; width: 32px; height: 32px; } /* mobile-only Contact button (desktop has it on the left) */

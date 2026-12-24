@@ -20,6 +20,7 @@ export default function ScrollChain({ pendant = 'bolt' }) {
   useEffect(() => {
     const s = sim.current
     const render = () => {
+      if (!line.current || !pend.current) return
       line.current.style.height = `${s.y}px`
       pend.current.style.transform = `translateY(${s.y}px) rotate(${s.angle}deg)`
     }
@@ -40,12 +41,14 @@ export default function ScrollChain({ pendant = 'bolt' }) {
     const kick = () => { if (!s.raf) s.raf = requestAnimationFrame(step) }
     s.kick = kick
     const measure = () => {
+      if (!root.current || !pend.current) return
       const h = document.querySelector('.site-header')?.offsetHeight || 0
       root.current.style.top = `${h}px`
       const gap = window.innerWidth < 900 ? DOCK_GAP : BOTTOM_GAP // keep the pendant above the mobile bottom bar
       s.range = Math.max(0, window.innerHeight - h - (pend.current.offsetHeight || PENDANT_H) - gap)
     }
     const read = () => {
+      if (!root.current) return
       const max = document.documentElement.scrollHeight - window.innerHeight
       s.target = (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) * s.range
       root.current.classList.toggle('is-shown', window.scrollY > window.innerHeight * 0.5) // appears after the hero

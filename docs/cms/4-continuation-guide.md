@@ -44,10 +44,10 @@ npm install                      # npm 12 prints an "install-scripts" warning; i
 npm run dev:db -w @volta/api     # terminal 1: local Postgres (PGlite, no Docker) on :54329, data in apps/api/.data
 cp apps/api/.env.example apps/api/.env   # already present locally, git-ignored
 npm run db:migrate               # applies drizzle/ migrations
-npm run dev:api                  # terminal 2: API on :8080 (waits for the DB port)
+npm run dev:api                  # terminal 2: API on :8080
 npm run dev -w @volta/storefront # storefront (Vite)
 ```
-Root `npm run dev` is wired to start db + api + admin + storefront together once `apps/admin` exists.
+Root `npm run dev` starts the local database, API, admin, and storefront together.
 `npm run typecheck` / `npm test` / `npm run build` run per workspace.
 
 **Environment gotchas (learned the hard way)**

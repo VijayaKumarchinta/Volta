@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useSite } from '../../api/SiteContext.jsx'
-import { useEnquiryCart } from '../../context/EnquiryCartContext.jsx'
-import { BagIcon, SearchIcon } from '../ui/icons.jsx'
+import { useCart } from '../../context/CartContext.jsx'
+import { useFavorites } from '../../context/FavoritesContext.jsx'
+import { BagIcon, HeartIcon, SearchIcon } from '../ui/icons.jsx'
 import './SiteHeader.css'
 
 const Svg = ({ children, size = 16 }) => (
@@ -16,7 +17,8 @@ const MenuIcon = ({ open }) => <Svg size={20}>{open ? <path d="M5 5l14 14M19 5 5
 /** Header: help/phone left, wordmark centre, search + account/wishlist/bag right, centred link row below. */
 export default function SiteHeader() {
   const { site } = useSite()
-  const { itemCount, openDrawer } = useEnquiryCart()
+  const { itemCount } = useCart()
+  const { itemCount: favoriteCount } = useFavorites()
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
@@ -40,6 +42,7 @@ export default function SiteHeader() {
   }
   // hash links (e.g. /#contact) never show as the active page
   const cls = (l) => ({ isActive }) => (isActive && !l.link.includes('#') ? 'is-active' : undefined)
+  const actionClass = ({ isActive }) => `sh-round sh-header-action${isActive ? ' is-active' : ''}`
 
   return (
     <header className="site-header">
@@ -56,10 +59,14 @@ export default function SiteHeader() {
             <button type="submit" className="sh-search__btn" aria-label="Search"><SearchIcon size={15} /></button>
           </form>
           {phone && <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="sh-gold sh-contact-m" aria-label="Call us"><PhoneIcon /></a>}
-          <button type="button" className="sh-round sh-bag" aria-label={itemCount > 0 ? `Open enquiry basket, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}` : 'Open enquiry basket'} aria-haspopup="dialog" onClick={openDrawer}>
+          <NavLink end to="/favorites" className={actionClass} aria-label={favoriteCount > 0 ? `Open favorites, ${favoriteCount} ${favoriteCount === 1 ? 'saved piece' : 'saved pieces'}` : 'Open favorites'}>
+            <HeartIcon size={18} />
+            {favoriteCount > 0 && <span className="sh-count" aria-hidden="true">{favoriteCount > 99 ? '99+' : favoriteCount}</span>}
+          </NavLink>
+          <NavLink end to="/cart" className={({ isActive }) => `${actionClass({ isActive })} sh-bag`} aria-label={itemCount > 0 ? `Open cart, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}` : 'Open cart'}>
             <BagIcon size={18} />
             {itemCount > 0 && <span className="sh-count" aria-hidden="true">{itemCount > 99 ? '99+' : itemCount}</span>}
-          </button>
+          </NavLink>
         </div>
       </div>
       <nav className="site-header__nav" aria-label="Primary">

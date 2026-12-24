@@ -26,3 +26,5 @@ npm run typecheck && npm test && npm run build
 ```
 
 Deploying to Google Cloud Run + Neon: [infra/deploy.md](infra/deploy.md). Day-to-day use of the admin: [owner walkthrough](docs/cms/owner-walkthrough.md).
+
+- The storefront has separate cart (`/cart`) and favorites (`/favorites`) pages; the legacy `/basket` route redirects to `/cart`. Checkout is not implemented.

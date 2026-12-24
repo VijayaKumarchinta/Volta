@@ -5,6 +5,8 @@ import Pager from '../../components/ui/Pager'
 import { toCard } from '../../lib/toCard.js'
 import { useLabel } from '../../api/SiteContext.jsx'
 import { useListing } from './ListingProvider.jsx'
+import { useCart } from '../../context/CartContext.jsx'
+import { useFavorites } from '../../context/FavoritesContext.jsx'
 
 const SORTS = [
   { value: 'featured', label: 'Sort: Featured' },
@@ -17,7 +19,7 @@ const MAX_PILLS = 12
 
 const GROUP_PREVIEW = 8
 
-/** One group of categories (Necklaces…) in the sidebar. It opens by itself when it holds a ticked category or is the group being shown. */
+/** One group of categories (Necklaces…) in the sidebar, it opens by itself when it holds a ticked category or is the group being shown. */
 function CategorySection({ group, chosen, toggle, current }) {
   const wanted = current || group.categories.some((c) => chosen.includes(c.slug))
   const [open, setOpen] = useState(wanted)
@@ -81,7 +83,6 @@ export default function ProductListing({ props }) {
   const resetLabel = useLabel('resetFilters')
   // Editorial tiles belong to the first page only; repeating them on every page of a large catalogue would be noise.
   const tiles = page === 1 ? props.tiles || [] : []
-
   // A tile appears after its Nth product, but only when enough products follow it to keep the grid balanced.
   const entries = useMemo(() => {
     const out = []
@@ -92,6 +93,9 @@ export default function ProductListing({ props }) {
     })
     return out
   }, [products, tiles])
+
+  const { addToCart } = useCart()
+  const { toggleFavorite, isFavorite } = useFavorites()
 
   return (
     <div className="col-body">
@@ -157,7 +161,7 @@ export default function ProductListing({ props }) {
           <ul className="col-grid">
             {entries.map((e) =>
               e.type === 'product' ? (
-                <ProductCard key={e.key} product={toCard(e.product)} imageSizes="(min-width: 1024px) 25vw, 50vw" />
+                <ProductCard key={e.key} product={toCard(e.product)} imageSizes="(min-width: 1024px) 25vw, 50vw" onAddToBag={() => addToCart(e.product)} isWishlisted={isFavorite(e.product.productId ?? e.product.id)} onToggleWishlist={() => toggleFavorite(e.product.productId ?? e.product.id)} />
               ) : (
                 <li key={e.key} className="col-feature">
                   {e.tile.image && <img src={e.tile.image.src} srcSet={e.tile.image.srcSet} sizes="50vw" alt={e.tile.image.alt} className="col-feature__img" loading="lazy" />}
@@ -168,7 +172,7 @@ export default function ProductListing({ props }) {
                   </div>
                   {e.tile.link && <Link to={e.tile.link} className="col-feature__link" aria-label={`${e.tile.title} ${e.tile.italic}`} />}
                 </li>
-              ),
+              )
             )}
           </ul>
         )}

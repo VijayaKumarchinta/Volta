@@ -17,7 +17,7 @@ export interface PageMeta {
 }
 
 /** Routes that exist in the storefront without a CMS page behind them. */
-const APP_ROUTES: Record<string, string> = { '/search': 'Search', '/basket': 'Enquiry Basket' }
+const APP_ROUTES: Record<string, string> = { '/search': 'Search', '/cart': 'Cart', '/basket': 'Cart', '/favorites': 'Favorites' }
 
 const absolute = (base: string, url: string) => (/^https?:\/\//.test(url) ? url : `${base}${url}`)
 
