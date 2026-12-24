@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import { usePrefersReduced } from '../../hooks.js'
 import { useCart } from '../../context/CartContext.jsx'
+import { useFavorites } from '../../context/FavoritesContext.jsx'
 import { Link } from 'react-router-dom'
 import NewBadge from './NewBadge.jsx'
 import WishlistButton from './WishlistButton.jsx'
@@ -12,7 +13,7 @@ const HOLD_MS = 350 // a finger has to rest this long before the photos start to
 
 /**
  * Compact product card. One link per card (stretched over the whole card via ::after);
- * the wishlist and bag buttons are siblings of the link, never nested inside it.
+ * the favorites and cart buttons are siblings of the link, never nested inside it.
  * Only the first photo is loaded and shown. The others are fetched and swapped through while the card is hovered,
  * keyboard-focused or held by a finger, and it returns to the first photo afterwards.
  * addToBagVisibility: 'hover' (revealed on hover/focus, always on touch) | 'always'
@@ -20,7 +21,10 @@ const HOLD_MS = 350 // a finger has to rest this long before the photos start to
 function ProductCard({ product, addToBagVisibility = 'hover', isWishlisted, onToggleWishlist, onAddToBag, imageSizes, eager = false }) {
   const { id, name, href, image, images, price, priceFrom, compareAtPrice, badge } = product
   const { addToCart } = useCart()
+  const { toggleFavorite, isFavorite } = useFavorites()
   const handleAdd = onAddToBag ?? (() => addToCart(product))
+  const wishlisted = isWishlisted ?? isFavorite(id)
+  const handleWishlist = onToggleWishlist ?? (() => toggleFavorite(id))
   const photos = images?.length ? images : [image]
   const reduced = usePrefersReduced()
   const [active, setActive] = useState(0)
@@ -56,7 +60,7 @@ function ProductCard({ product, addToBagVisibility = 'hover', isWishlisted, onTo
           <img key={img.src} className={`pcard__img${i === active ? ' is-active' : ''}`} src={img.src} srcSet={img.srcSet} sizes={img.srcSet ? imageSizes : undefined} alt={i === active ? img.alt : ''} aria-hidden={i === active ? undefined : true} width="500" height="500" loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />
         ))}
         {badge === 'new' && <NewBadge />}
-        {onToggleWishlist && <WishlistButton productId={id} name={name} isWishlisted={isWishlisted} onToggle={onToggleWishlist} />}
+        <WishlistButton productId={id} name={name} isWishlisted={wishlisted} onToggle={handleWishlist} />
         <AddToBagButton productId={id} name={name} onAddToBag={handleAdd} soldOut={product.inStock === false} />
       </div>
       <h3 className="pcard__name"><Link to={href} className="pcard__link">{name}</Link></h3>
