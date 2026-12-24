@@ -88,13 +88,7 @@ function ProductView({ product: p, related }) {
     { id: p.id, slug: p.slug, name: p.name, href: `/product/${p.slug}`, image: p.images?.[0] || p.image, price, compareAt: was ?? null, inStock: p.inStock },
     { variant: variantLabel, options: selectedOptions },
   )
-  const buyNow = () => {
-    addToCart(
-      { id: p.id, slug: p.slug, name: p.name, href: `/product/${p.slug}`, image: p.images?.[0] || p.image, price, compareAt: was ?? null, inStock: p.inStock },
-      { variant: variantLabel, options: selectedOptions, quantity: 1 },
-    )
-    navigate('/cart')
-  }
+  const buyNow = () => navigate('/cart')
   const isFav = isFavorite(p.id)
   // Promises that only hold for silver (hallmarking) stay off other products.
   const isSilver = !!p.purity || /silver/i.test(p.material || '')
