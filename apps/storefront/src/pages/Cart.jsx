@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { useSite } from '../api/SiteContext.jsx'
+import { useLabel, useSite } from '../api/SiteContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { cartItemCount, cartItemSpecs, cartSubtotal, MAX_QUANTITY } from '../lib/cartHelpers.js'
 import { formatPrice } from '../lib/formatPrice.js'
@@ -9,12 +9,16 @@ import '../components/cart/cart.css'
 export function Cart() {
   const { site } = useSite()
   const { items, increaseQuantity, decreaseQuantity, removeFromCart, clearCart } = useCart()
+  const cartTitle = useLabel('cartTitle')
+  const browseCollectionLabel = useLabel('browseCollection')
+  const viewFavoritesLabel = useLabel('viewFavorites')
+  const checkoutNoteLabel = useLabel('checkoutNote')
 
   useEffect(() => {
     const previousTitle = document.title
-    document.title = `Cart ${site?.settings?.seo?.titleSuffix || ''}`.trim()
+    document.title = `${cartTitle} ${site?.settings?.seo?.titleSuffix || ''}`.trim()
     return () => { document.title = previousTitle }
-  }, [site])
+  }, [site, cartTitle])
 
   const count = cartItemCount(items)
   const subtotal = cartSubtotal(items)
@@ -24,7 +28,7 @@ export function Cart() {
       <div className="basket-page__inner">
         <header className="basket-page__head">
           <p className="basket-page__eyebrow">Cart</p>
-          <h1 className="basket-page__title">Your cart</h1>
+          <h1 className="basket-page__title">{cartTitle}</h1>
           <p className="basket-page__count" aria-live="polite">
             {count} {count === 1 ? 'item' : 'items'}
           </p>
@@ -33,7 +37,7 @@ export function Cart() {
         {items.length === 0 ? (
           <div className="basket-empty">
             <p>Your cart is empty. Find something you love and it will be waiting here.</p>
-            <Link to="/collections" className="cart-btn cart-btn--primary">Continue shopping</Link>
+            <Link to="/collections" className="cart-btn cart-btn--primary">{browseCollectionLabel}</Link>
           </div>
         ) : (
           <div className="basket-layout">
@@ -85,9 +89,9 @@ export function Cart() {
                 <div><dt>Items</dt><dd>{count}</dd></div>
                 <div><dt>Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
               </dl>
-              <p className="basket-summary__note">Checkout and payment are not available in this preview.</p>
-              <Link to="/collections" className="cart-btn cart-btn--primary">Continue shopping</Link>
-              <Link to="/favorites" className="cart-btn cart-btn--ghost">View favorites</Link>
+              <p className="basket-summary__note">{checkoutNoteLabel}</p>
+              <Link to="/collections" className="cart-btn cart-btn--primary">{browseCollectionLabel}</Link>
+              <Link to="/favorites" className="cart-btn cart-btn--ghost">{viewFavoritesLabel}</Link>
             </aside>
           </div>
         )}

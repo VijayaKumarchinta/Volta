@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { apiFetch, useApi } from '../api/client.js'
-import { useSite } from '../api/SiteContext.jsx'
+import { useLabel, useSite } from '../api/SiteContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { useFavorites } from '../context/FavoritesContext.jsx'
 import ProductCard from '../components/ui/ProductCard.jsx'
@@ -34,35 +34,42 @@ export function Favorites() {
   )
   const products = data?.items || []
   const { favoriteProducts, unavailable } = useMemo(() => resolveFavorites(items, products), [items, products])
+  const favoritesTitle = useLabel('favoritesTitle')
+  const loadingFavoritesLabel = useLabel('loadingFavorites')
+  const noFavoritesLabel = useLabel('noFavoritesYet')
+  const unavailableSavedLabel = useLabel('unavailableSaved')
+  const browseCollectionLabel = useLabel('browseCollection')
+  const unavailableHeading = 'Unavailable saved pieces'
+  const removeLabel = 'Remove'
 
   useEffect(() => {
     const previousTitle = document.title
-    document.title = `Favorites ${site?.settings?.seo?.titleSuffix || ''}`.trim()
+    document.title = `${favoritesTitle} ${site?.settings?.seo?.titleSuffix || ''}`.trim()
     return () => { document.title = previousTitle }
-  }, [site])
+  }, [site, favoritesTitle])
 
   return (
     <main id="main" tabIndex={-1} className="basket-page outline-none">
       <div className="basket-page__inner">
         <header className="basket-page__head">
           <p className="basket-page__eyebrow">Your collection</p>
-          <h1 className="basket-page__title">Favorites</h1>
+          <h1 className="basket-page__title">{favoritesTitle}</h1>
           <p className="basket-page__count" aria-live="polite">
             {itemCount} {itemCount === 1 ? 'saved piece' : 'saved pieces'}
           </p>
         </header>
 
-        {loading && <p role="status" aria-busy="true">Loading favorites…</p>}
+        {loading && <p role="status" aria-busy="true">{loadingFavoritesLabel}</p>}
         {error && (
           <div className="basket-empty" role="alert">
             <p>We couldn’t load your saved pieces. Please try again.</p>
-            <Link to="/collections" className="cart-btn cart-btn--primary">Browse the collection</Link>
+            <Link to="/collections" className="cart-btn cart-btn--primary">{browseCollectionLabel}</Link>
           </div>
         )}
         {!loading && !error && favoriteProducts.length === 0 && unavailable.length === 0 && (
           <div className="basket-empty">
-            <p>No favorites yet. Tap the heart on any piece to add it to Favorites.</p>
-            <Link to="/collections" className="cart-btn cart-btn--primary">Browse the collection</Link>
+            <p>{noFavoritesLabel}</p>
+            <Link to="/collections" className="cart-btn cart-btn--primary">{browseCollectionLabel}</Link>
           </div>
         )}
         {!loading && !error && favoriteProducts.length > 0 && (
@@ -81,12 +88,12 @@ export function Favorites() {
         )}
         {!loading && !error && unavailable.length > 0 && (
           <section className="favorites-unavailable" aria-label="Unavailable saved products">
-            <h2>Unavailable saved pieces</h2>
+            <h2>{unavailableHeading}</h2>
             <ul>
               {unavailable.map((item) => (
                 <li key={item.id}>
-                  <span>This saved piece is no longer available.</span>
-                  <button type="button" className="basket-clear" onClick={() => removeFromFavorites(item.id)}>Remove</button>
+                  <span>{unavailableSavedLabel}</span>
+                  <button type="button" className="basket-clear" onClick={() => removeFromFavorites(item.id)}>{removeLabel}</button>
                 </li>
               ))}
             </ul>

@@ -27,7 +27,7 @@ export function Search() {
   return (
     <main id="main" tabIndex={-1} className="cms-section outline-none" style={{ minHeight: '60vh' }}>
       <div className="cms-container">
-        <h1 className="cms-heading">{q ? `Results for "${q}"` : 'All pieces'}</h1>
+        <h1 className="cms-heading">{q ? `Results for \"${q}\"` : 'All pieces'}</h1>
         {loading ? (
           <p aria-busy="true">Searching…</p>
         ) : items.length === 0 ? (

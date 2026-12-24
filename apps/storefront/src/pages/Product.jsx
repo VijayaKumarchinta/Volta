@@ -58,6 +58,10 @@ function ProductView({ product: p, related }) {
   const { site } = useSite()
   const { addToCart } = useCart()
   const { toggleFavorite, isFavorite } = useFavorites()
+  const addToFavoritesLabel = useLabel('addToFavorites')
+  const addedToFavLabel = useLabel('addedToFavorites')
+  const removeFromFavLabel = useLabel('removeFromFavorites')
+  const buyNowLabel = useLabel('buyNow')
   const navigate = useNavigate()
   const reduced = usePrefersReduced()
   const mobile = useMedia('(max-width: 767px)')
@@ -85,8 +89,8 @@ function ProductView({ product: p, related }) {
   const enquiry = (settings?.commerce?.enquiryMessage || '').replace('{product}', choice ? `${p.name} (${choice})` : p.name).replace('{price}', formatPrice(price))
   const enquiryUrl = whatsapp ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(enquiry)}` : null
   const addToBag = () => addToCart(
-    { id: p.id, slug: p.slug, name: p.name, href: `/product/${p.slug}`, image: p.images?.[0] || p.image, price, compareAt: was ?? null, inStock: p.inStock },
-    { variant: variantLabel, options: selectedOptions },
+    { id: p.id, slug: p.slug, name: p.name, href: `/product/${p.slug}`, image: p.images?.[0] || p.image, price, compareAt: was ?? null, inStock: p.inStock ?? true },
+    { variant: variantLabel ?? '', options: selectedOptions },
   )
   const buyNow = () => navigate('/cart')
   const isFav = isFavorite(p.id)
@@ -154,13 +158,13 @@ function ProductView({ product: p, related }) {
             <Options variants={variants} variantIdx={variantIdx} onVariant={setVariantIdx} groups={groups} picks={picks} onPick={(g, v) => setPicks((s) => ({ ...s, [g]: v }))} />
 
             <div ref={ctaRow} className="mt-8 grid gap-3">
-              <button type="button" onClick={() => toggleFavorite({ id: p.id, name: p.name, slug: p.slug, image: p.images?.[0] || p.image, price })} className="flex items-center justify-center gap-2 rounded-full border border-ink/20 py-3 text-sm tracking-wide hover:border-ink/40 transition-colors" aria-pressed={isFav} aria-label={isFav ? 'Remove from Favorites' : 'Add to Favorites'}>
+              <button type="button" onClick={() => toggleFavorite({ id: p.id, name: p.name, slug: p.slug, image: p.images?.[0] || p.image, price })} className="flex items-center justify-center gap-2 rounded-full border border-ink/20 py-3 text-sm tracking-wide hover:border-ink/40 transition-colors" aria-pressed={isFav} aria-label={`${isFav ? removeFromFavLabel : addToFavoritesLabel}: ${p.name}`}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill={isFav ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.8 8.8 2.5 4.5 6.5 4.5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3 4 0 5.7 4.3 4 7.5C19 16.5 12 21 12 21Z" /></svg>
-                {isFav ? 'Added to Favorites' : 'Add to Favorites'}
+                {isFav ? addedToFavLabel : addToFavoritesLabel}
               </button>
               <AddToBagButton variant="inline" productId={p.id} name={p.name} onAddToBag={addToBag} soldOut={!p.inStock} />
-              <button type="button" onClick={buyNow} className="block w-full rounded-full bg-gold text-ivory py-4 text-center text-sm tracking-wide hover:bg-ink transition-colors" disabled={!p.inStock}>
-                Buy Now
+              <button type="button" onClick={buyNow} className="block w-full rounded-full bg-gold text-ivory py-4 text-center text-sm tracking-wide hover:bg-ink transition-colors" disabled={!p.inStock} aria-label={`${buyNowLabel}: ${p.name}`}>
+                {buyNowLabel}
               </button>
               {enquiryUrl && (
                 <a href={enquiryUrl} target="_blank" rel="noopener noreferrer" className="block w-full rounded-full bg-ink text-ivory py-4 text-center text-sm tracking-wide hover:bg-gold transition-colors">{enquireButton}</a>

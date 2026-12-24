@@ -29,4 +29,24 @@ describe('labels', () => {
   it('have a unique key each', () => {
     expect(new Set(labelSpecs.map((l) => l.key)).size).toBe(labelSpecs.length)
   })
+
+  it('provide defaults for cart and favorites wording', () => {
+    expect(siteSettings.parse({}).labels).toMatchObject({
+      addToCart: 'Add to Cart',
+      addedToCart: 'Added',
+      soldOut: 'Sold Out',
+      addToFavorites: 'Add to Favorites',
+      addedToFavorites: 'Added to Favorites',
+      removeFromFavorites: 'Remove from Favorites',
+      buyNow: 'Buy Now',
+      browseCollection: 'Browse the collection',
+      noFavoritesYet: 'No favorites yet. Tap the heart on any piece to add it to Favorites.',
+      unavailableSaved: 'This saved piece is no longer available.',
+      loadingFavorites: 'Loading favorites…',
+      favoritesTitle: 'Favorites',
+      cartTitle: 'Your cart',
+      viewFavorites: 'View favorites',
+      checkoutNote: 'Checkout and payment are not available in this preview.',
+    })
+  })
 })

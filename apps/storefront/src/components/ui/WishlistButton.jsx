@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { useLabel } from '../../api/SiteContext.jsx'
 
 const HEART = 'M12 20.5C5.5 16.2 2.8 12.6 2.8 9c0-2.6 1.9-4.5 4.3-4.5 2 0 3.9 1.2 4.9 3 1-1.8 2.9-3 4.9-3 2.4 0 4.3 1.9 4.3 4.5 0 3.6-2.7 7.2-9.2 11.5z'
 
@@ -27,12 +28,14 @@ export default function WishlistButton({ productId, name, isWishlisted, onToggle
   const [local, setLocal] = useState(false)
   const [burst, setBurst] = useState(0) // bumps each time the heart is saved, to replay the locket animation
   const pressed = isWishlisted ?? local
+  const addLabel = useLabel('addToFavorites')
+  const removeLabel = useLabel('removeFromFavorites')
   return (
     <button
       type="button"
       className={`wishlist-btn ${className}`.trim()}
       aria-pressed={pressed}
-      aria-label={pressed ? `Remove ${name} from Favorites` : `Add ${name} to Favorites`}
+      aria-label={`${pressed ? removeLabel : addLabel}${name ? `: ${name}` : ''}`}
       onClick={(e) => {
         e.preventDefault()
         e.stopPropagation()

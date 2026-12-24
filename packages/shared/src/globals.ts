@@ -118,6 +118,21 @@ export const labelSpecs = [
   { key: 'notFoundTitle', group: 'Page not found', label: 'Title', text: 'Page not found' },
   { key: 'notFoundText', group: 'Page not found', label: 'Message', text: 'The page you are looking for does not exist or has been moved.' },
   { key: 'notFoundButton', group: 'Page not found', label: 'Button', text: 'Return Home' },
+  { key: 'addToCart', group: 'Cart and favorites', label: 'Add to cart button', text: 'Add to Cart' },
+  { key: 'addedToCart', group: 'Cart and favorites', label: 'After an item is added', text: 'Added' },
+  { key: 'soldOut', group: 'Cart and favorites', label: 'When a product is unavailable', text: 'Sold Out' },
+  { key: 'addToFavorites', group: 'Cart and favorites', label: 'Add to favorites button', text: 'Add to Favorites' },
+  { key: 'addedToFavorites', group: 'Cart and favorites', label: 'After a favorite is saved', text: 'Added to Favorites' },
+  { key: 'removeFromFavorites', group: 'Cart and favorites', label: 'Remove favorite label', text: 'Remove from Favorites' },
+  { key: 'buyNow', group: 'Cart and favorites', label: 'Buy now button', text: 'Buy Now' },
+  { key: 'browseCollection', group: 'Cart and favorites', label: 'Empty cart/favorites action', text: 'Browse the collection' },
+  { key: 'noFavoritesYet', group: 'Cart and favorites', label: 'When favorites are empty', text: 'No favorites yet. Tap the heart on any piece to add it to Favorites.' },
+  { key: 'unavailableSaved', group: 'Cart and favorites', label: 'Saved piece no longer available', text: 'This saved piece is no longer available.' },
+  { key: 'loadingFavorites', group: 'Cart and favorites', label: 'While favorites are loading', text: 'Loading favorites…' },
+  { key: 'favoritesTitle', group: 'Cart and favorites', label: 'Favorites page title', text: 'Favorites' },
+  { key: 'cartTitle', group: 'Cart and favorites', label: 'Cart page title', text: 'Your cart' },
+  { key: 'viewFavorites', group: 'Cart and favorites', label: 'Cart footer: view favorites link', text: 'View favorites' },
+  { key: 'checkoutNote', group: 'Cart and favorites', label: 'Cart summary note', text: 'Checkout and payment are not available in this preview.' },
 ] as const
 export type LabelKey = (typeof labelSpecs)[number]['key']
 

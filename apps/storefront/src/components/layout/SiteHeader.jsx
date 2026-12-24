@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { useSite } from '../../api/SiteContext.jsx'
+import { useLabel, useSite } from '../../api/SiteContext.jsx'
 import { useCart } from '../../context/CartContext.jsx'
 import { useFavorites } from '../../context/FavoritesContext.jsx'
 import { BagIcon, HeartIcon, SearchIcon } from '../ui/icons.jsx'
@@ -21,6 +21,8 @@ export default function SiteHeader() {
   const { itemCount: favoriteCount } = useFavorites()
   const { pathname } = useLocation()
   const navigate = useNavigate()
+  const cartLabel = useLabel('cartTitle') || 'Your cart'
+  const favoritesLabel = useLabel('favoritesTitle') || 'Favorites'
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
   const links = (site?.header?.links || []).map((l) => ({ ...l, end: l.link === '/' }))
@@ -59,11 +61,11 @@ export default function SiteHeader() {
             <button type="submit" className="sh-search__btn" aria-label="Search"><SearchIcon size={15} /></button>
           </form>
           {phone && <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="sh-gold sh-contact-m" aria-label="Call us"><PhoneIcon /></a>}
-          <NavLink end to="/favorites" className={actionClass} aria-label={favoriteCount > 0 ? `Open favorites, ${favoriteCount} ${favoriteCount === 1 ? 'saved piece' : 'saved pieces'}` : 'Open favorites'}>
+          <NavLink end to="/favorites" className={actionClass} aria-label={favoriteCount > 0 ? `${favoritesLabel}, ${favoriteCount} ${favoriteCount === 1 ? 'saved piece' : 'saved pieces'}` : favoritesLabel}>
             <HeartIcon size={18} />
             {favoriteCount > 0 && <span className="sh-count" aria-hidden="true">{favoriteCount > 99 ? '99+' : favoriteCount}</span>}
           </NavLink>
-          <NavLink end to="/cart" className={({ isActive }) => `${actionClass({ isActive })} sh-bag`} aria-label={itemCount > 0 ? `Open cart, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}` : 'Open cart'}>
+          <NavLink end to="/cart" className={({ isActive }) => `${actionClass({ isActive })} sh-bag`} aria-label={itemCount > 0 ? `${cartLabel}, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}` : cartLabel}>
             <BagIcon size={18} />
             {itemCount > 0 && <span className="sh-count" aria-hidden="true">{itemCount > 99 ? '99+' : itemCount}</span>}
           </NavLink>

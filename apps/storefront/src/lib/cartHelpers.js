@@ -49,7 +49,7 @@ export function cartItemFromProduct(product, config = {}) {
   const slug = (typeof product.slug === 'string' && product.slug.trim()) || slugFromHref(href)
   const image = imageSrc(product)
   const price = Number(product.price)
-  const compareRaw = product.compareAt ?? product.compareAtPrice
+  const compareRaw = product.compareAt ?? product.compareAtPrice ?? null
 
   return {
     id: makeCartItemId(productId, variant, options),
