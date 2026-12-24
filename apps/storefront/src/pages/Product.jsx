@@ -160,9 +160,9 @@ function ProductView({ product: p, related }) {
             <Options variants={variants} variantIdx={variantIdx} onVariant={setVariantIdx} groups={groups} picks={picks} onPick={(g, v) => setPicks((s) => ({ ...s, [g]: v }))} />
 
             <div ref={ctaRow} className="mt-8 grid gap-3">
-              <button type="button" onClick={() => toggleFavorite({ id: p.id, name: p.name, slug: p.slug, image: p.images?.[0] || p.image, price })} className="flex items-center justify-center gap-2 rounded-full border border-ink/20 py-3 text-sm tracking-wide hover:border-ink/40 transition-colors" aria-pressed={isFav} aria-label={isFav ? 'Remove from favorites' : 'Add to favorites'}>
+              <button type="button" onClick={() => toggleFavorite({ id: p.id, name: p.name, slug: p.slug, image: p.images?.[0] || p.image, price })} className="flex items-center justify-center gap-2 rounded-full border border-ink/20 py-3 text-sm tracking-wide hover:border-ink/40 transition-colors" aria-pressed={isFav} aria-label={isFav ? 'Remove from Favorites' : 'Add to Favorites'}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill={isFav ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.8 8.8 2.5 4.5 6.5 4.5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3 4 0 5.7 4.3 4 7.5C19 16.5 12 21 12 21Z" /></svg>
-                {isFav ? 'Saved' : 'Save'}
+                {isFav ? 'Added to Favorites' : 'Add to Favorites'}
               </button>
               <AddToBagButton variant="inline" productId={p.id} name={p.name} onAddToBag={addToBag} soldOut={!p.inStock} />
               <button type="button" onClick={buyNow} className="block w-full rounded-full bg-gold text-ivory py-4 text-center text-sm tracking-wide hover:bg-ink transition-colors" disabled={!p.inStock}>
