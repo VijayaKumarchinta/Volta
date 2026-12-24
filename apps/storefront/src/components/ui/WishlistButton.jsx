@@ -23,7 +23,7 @@ function LocketHeart({ filled, size = 19, strokeWidth = 1.25, burst }) {
 }
 
 /** Toggle button. Controlled via `isWishlisted`, or uncontrolled (local state) when it is omitted. */
-export default function WishlistButton({ productId, name, isWishlisted, onToggle = () => {}, className = '', iconSize, toggleLabel = false }) {
+export default function WishlistButton({ productId, name, isWishlisted, onToggle = () => {}, className = '', iconSize }) {
   const [local, setLocal] = useState(false)
   const [burst, setBurst] = useState(0) // bumps each time the heart is saved, to replay the locket animation
   const pressed = isWishlisted ?? local
@@ -32,7 +32,7 @@ export default function WishlistButton({ productId, name, isWishlisted, onToggle
       type="button"
       className={`wishlist-btn ${className}`.trim()}
       aria-pressed={pressed}
-      aria-label={toggleLabel && pressed ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
+      aria-label={pressed ? `Remove ${name} from Favorites` : `Add ${name} to Favorites`}
       onClick={(e) => {
         e.preventDefault()
         e.stopPropagation()
