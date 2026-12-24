@@ -20,6 +20,7 @@ import {
   isFavorite,
   makeFavoriteId,
   removeFavorite,
+  resolveFavorites,
   sanitizeFavorite,
   toggleFavorite,
 } from './favoritesHelpers.js'
@@ -187,6 +188,14 @@ test('favorites: storage round-trips under volta:favorites and drops bad entries
   assert.deepEqual(loadFavorites(storage), [])
   storage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify({ version: 1, items: 'nope' }))
   assert.deepEqual(loadFavorites(storage), [])
+})
+
+test('favorites resolve: keeps saved order and marks missing ids unavailable', () => {
+  const items = [{ id: 'p3' }, { id: 'missing' }, { id: 'p1' }]
+  const products = [{ id: 'p1', name: 'A' }, { id: 'p3', name: 'C' }]
+  const { favoriteProducts, unavailable } = resolveFavorites(items, products)
+  assert.deepEqual(favoriteProducts.map((p) => p.id), ['p3', 'p1'])
+  assert.deepEqual(unavailable.map((i) => i.id), ['missing'])
 })
 
 test('favorites sanitize: rejects empty ids and keeps addedAt numeric', () => {
