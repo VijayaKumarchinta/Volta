@@ -109,6 +109,8 @@ export interface ProductQuery {
   categories?: string[]
   /** Collection slugs; a product matches if it is in any of them (hand-picked or by rule). */
   collections?: string[]
+  /** Product ids; used to resolve saved favorites without scanning the catalogue. */
+  ids?: string[]
   /** Attribute filters (e.g. colour); different keys must all match, values within a key are alternatives. */
   attributes?: Record<string, string[]>
   q?: string
@@ -145,6 +147,7 @@ export async function queryProducts(db: Executor, query: ProductQuery): Promise<
   let curated: SQL | null = null // order set by the owner inside a single hand-picked collection
 
   if (query.featured !== undefined) where.push(eq(products.featured, query.featured))
+  if (query.ids) where.push(query.ids.length ? inArray(products.id, query.ids) : sql`false`)
   if (query.categories?.length) where.push(inCategories(db, query.categories))
   if (query.q) {
     const pattern = likePattern(query.q)
