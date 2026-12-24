@@ -47,7 +47,7 @@
   --radius-category-card: 10px;
   --radius-product-card: 16px;
   --radius-product-control: 6px;
-  /* New label + Add to Bag inside the rounded card */
+  /* New label + Add to Cart inside the rounded card */
   --announce-h: 34px;
 
   /* collection showcase (namespaced, does not touch global tokens) */
