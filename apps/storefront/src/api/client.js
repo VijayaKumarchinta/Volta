@@ -76,7 +76,7 @@ export function usePage(slug, previewToken) {
 /** Products matching the query (category/collection are comma-separated slugs, filters is JSON text). Pass null to wait. */
 export function useProducts(params) {
   const sp = new URLSearchParams()
-  for (const key of ['category', 'collection', 'q', 'filters', 'sort', 'limit', 'offset']) {
+  for (const key of ['category', 'collection', 'q', 'filters', 'sort', 'limit', 'offset', 'ids']) {
     if (params?.[key]) sp.set(key, String(params[key]))
   }
   const qs = sp.toString() ? `?${sp.toString()}` : ''
